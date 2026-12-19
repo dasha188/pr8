@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="scenario.trace">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/evidence/scenario.trace.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "today": "2026-12-18",
+    "fixtureDates": {
+      "weekday": "2026-12-21",
+      "weekend": "2026-12-19"
+    }
+  },
+  "post": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings",
+      "status": 409,
+      "request": {
+        "spaceId": 2,
+        "date": "2026-12-21",
+        "startHour": 12,
+        "hours": 2,
+        "people": 2,
+        "serviceIds": [
+          "projector"
+        ]
+      },
+      "response": {
+        "message": "Помещение уже занято на выбранное время"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings",
+      "status": 201,
+      "request": {
+        "spaceId": 2,
+        "date": "2026-12-21",
+        "startHour": 9,
+        "hours": 2,
+        "people": 2,
+        "serviceIds": [
+          "projector"
+        ]
+      },
+      "response": {
+        "id": 104,
+        "spaceId": 2,
+        "date": "2026-12-21",
+        "startHour": 9,
+        "hours": 2,
+        "people": 2,
+        "serviceIds": [
+          "projector"
+        ],
+        "total": 2900,
+        "seed": false
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> spacebook-practice@1.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:33) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:46) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/booking.spec.js:32:1 › T01–T03: каталог, карточка, перезагрузка, история браузера и 404 (543ms)
+  ✓  2 tests/booking.spec.js:56:1 › T04, T05, T06: guard, F5 и смена помещения (893ms)
+  ✓  3 tests/booking.spec.js:93:1 › T07, T08, T09: границы и три контрольные цены (535ms)
+  ✓  4 tests/booking.spec.js:117:1 › T10, T11: реальный 409, свободное время, 201, история (947ms)
+  ✓  5 tests/booking.spec.js:155:1 › T12, T13: шесть разрешений, клавиатура и отсутствие ошибок JS (1.1s)
+  ✓  6 tests/booking.spec.js:191:1 › T14, отмена: испорченные данные и удаление только своего ключа (191ms)
+  ✓  7 tests/booking.spec.js:216:1 › T15: повторная отправка блокируется (806ms)
+  ✓  8 tests/booking.spec.js:241:1 › T16, 422: ошибка сети сохраняет черновик, 422 возвращает к полям (623ms)
+  ✓  9 tests/example.spec.js:2:1 › Стартовая страница доступна (71ms)
+
+  9 passed (6.9s)

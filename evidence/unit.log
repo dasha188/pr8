@@ -1,0 +1,15 @@
+
+> spacebook-practice@1.0.0 test:unit
+> node --test unit/*.test.js
+
+✔ три примера из лекции (1.287601ms)
+✔ дата, целые числа, границы и услуги (0.560987ms)
+✔ полуоткрытые интервалы (0.166949ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.103878

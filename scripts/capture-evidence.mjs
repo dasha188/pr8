@@ -1,0 +1,57 @@
+// Run on a clean server (npm start or npm run dev).
+// Captures genuine browser screenshots, Playwright trace and network log.
+import {chromium} from 'playwright';
+import fs from 'node:fs/promises';
+const baseURL='http://127.0.0.1:4173';
+await fs.mkdir('evidence',{recursive:true});
+const browser=await chromium.launch();
+const context=await browser.newContext({baseURL,locale:'ru-RU',viewport:{width:1440,height:900},recordHar:{path:'evidence/network.har',mode:'full'}});
+await context.tracing.start({screenshots:true,snapshots:true,sources:true});
+const page=await context.newPage();
+const post=[];
+page.on('response',async r=>{
+  if(r.request().method()==='POST'&&r.url().endsWith('/api/bookings'))
+    post.push({method:'POST',url:r.url(),status:r.status(),request:r.request().postDataJSON(),response:await r.json()});
+});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const meta=await (await context.request.get('/api/meta')).json();
+await page.goto('/spaces');
+await page.locator('.space-card').first().waitFor();
+await page.screenshot({path:'evidence/catalog-1440.png',fullPage:false});
+await page.goto('/spaces/2');
+await page.getByRole('link',{name:'Забронировать'}).click();
+await page.getByRole('button',{name:'Продолжить'}).click();
+await page.locator('[name=date]').fill(meta.fixtureDates.weekday);
+await page.locator('[name=startHour]').fill('12');
+await page.locator('[name=hours]').fill('2');
+await page.locator('[name=people]').fill('2');
+await page.getByText(/Занятые интервалы:/).waitFor();
+await page.setViewportSize({width:320,height:900});
+await page.screenshot({path:'evidence/booking-320.png',fullPage:true});
+await page.setViewportSize({width:1440,height:900});
+await page.screenshot({path:'evidence/booking-1440.png',fullPage:true});
+await page.getByRole('button',{name:'Продолжить'}).click();
+await page.getByRole('checkbox',{name:/Проектор/}).check();
+await page.reload();
+await page.getByRole('checkbox',{name:/Проектор/}).waitFor();
+if(!(await page.getByRole('checkbox',{name:/Проектор/}).isChecked()))throw Error('Draft not restored');
+await page.screenshot({path:'evidence/draft-restored.png',fullPage:true});
+await page.getByRole('button',{name:'Продолжить'}).click();
+await page.getByRole('button',{name:'Подтвердить'}).click();
+await page.getByText(/уже занято/).waitFor();
+await page.getByRole('button',{name:'Выбрать 09:00–11:00'}).waitFor();
+await page.screenshot({path:'evidence/conflict-409.png',fullPage:true});
+await page.getByRole('button',{name:'Выбрать 09:00–11:00'}).click();
+await page.getByRole('button',{name:'Продолжить'}).click();
+await page.getByRole('button',{name:'Продолжить'}).click();
+await page.getByRole('button',{name:'Подтвердить'}).click();
+await page.getByRole('heading',{name:'Бронирование оформлено'}).waitFor();
+await page.screenshot({path:'evidence/confirmation-201.png',fullPage:true});
+await page.getByRole('link',{name:'Мои бронирования',exact:true}).last().click();
+await page.locator('#bookings-list article').waitFor();
+await page.screenshot({path:'evidence/history.png',fullPage:true});
+await context.tracing.stop({path:'evidence/scenario.trace.zip'});
+await context.close();await browser.close();
+await fs.writeFile('evidence/network.json',JSON.stringify({meta,post,errors},null,2));
+if(post.map(p=>p.status).join(',')!=='409,201'||errors.length)throw Error('Unexpected results');
+console.log('Production scenario: 409 → 201; no uncaught JS errors; screenshots and network captured.');
